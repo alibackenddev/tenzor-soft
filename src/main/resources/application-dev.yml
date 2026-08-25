@@ -1,0 +1,42 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: subscribe-master
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/tenzor_soft
+    username: postgres
+    password: 0116ig
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+    show-sql: true
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.xml
+    default-schema: public
+    liquibase-schema: liquibase_schema
+    contexts: development
+  mail:
+    host: sandbox.smtp.mailtrap.io
+    port: 587
+    username: a79b5b5dbe611c
+    password: 21a9768c5cce11
+    properties:
+      smtp:
+        auth: true
+        starttls:
+          enable: true
+  data:
+    redis:
+      port: 6379
+      host: localhost
+      timeout: 4s
+
+jwt:
+  token:
+    secret: 3cfa76ef14937c1c0ea519f8fc057a80fcd04a7420f8e8bcd0a7567c272e007b

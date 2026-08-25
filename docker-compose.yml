@@ -1,0 +1,45 @@
+services:
+  app:
+    build: .
+    container_name: subscribe_master
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:5432/tenzor_soft
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: 0116ig
+    networks:
+      - order-sys
+  redis:
+    image: redis:latest
+    container_name: redis-container
+    command: [ "redis-server", "--appendonly", "yes" ]
+    ports:
+      - "6379:6379"
+    networks:
+      - order-sys
+    volumes:
+      - redis_data:/data
+
+  redis-commander:
+    image: rediscommander/redis-commander:latest
+    platform: linux/amd64
+    container_name: redis-commander
+    ports:
+      - "8081:8081"
+    environment:
+      REDIS_HOSTS: local:redis:6379
+      HTTP_USER: admin
+      HTTP_PASSWORD: admin1234
+    depends_on:
+      - redis
+    networks:
+      - order-sys
+
+
+volumes:
+  redis_data:
+networks:
+  order-sys:
+    driver: bridge
+#  docker compose up --build -d

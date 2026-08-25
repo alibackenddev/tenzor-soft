@@ -1,0 +1,404 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.27.xsd"
+        objectQuotingStrategy="QUOTE_ONLY_RESERVED_WORDS">
+
+    <changeSet id="1787592922526-1"
+               author="LS-PRO">
+        <createTable tableName="currency_info">
+            <column autoIncrement="true"
+                    name="id"
+                    type="BIGINT">
+                <constraints nullable="false"
+                             primaryKey="true"
+                             primaryKeyName="pk_currencyinfo"/>
+            </column>
+            <column name="created_date"
+                    type="DATETIME"/>
+            <column name="modified_date"
+                    type="DATETIME"/>
+            <column name="deleted_date"
+                    type="DATETIME"/>
+            <column name="created_by"
+                    type="BIGINT"/>
+            <column name="modified_by"
+                    type="BIGINT"/>
+            <column defaultValueBoolean="false"
+                    name="is_deleted"
+                    type="BOOLEAN">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date"
+                    type="DATE">
+                <constraints nullable="false"/>
+            </column>
+            <column name="currency_rate_on_uzs"
+                    type="DECIMAL">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="1787592922526-2"
+               author="LS-PRO">
+        <createTable tableName="payment_history">
+            <column autoIncrement="true"
+                    name="id"
+                    type="BIGINT">
+                <constraints nullable="false"
+                             primaryKey="true"
+                             primaryKeyName="pk_payment_history"/>
+            </column>
+            <column name="created_date"
+                    type="DATETIME"/>
+            <column name="modified_date"
+                    type="DATETIME"/>
+            <column name="deleted_date"
+                    type="DATETIME"/>
+            <column name="created_by"
+                    type="BIGINT"/>
+            <column name="modified_by"
+                    type="BIGINT"/>
+            <column defaultValueBoolean="false"
+                    name="is_deleted"
+                    type="BOOLEAN">
+                <constraints nullable="false"/>
+            </column>
+            <column name="subscription_id"
+                    type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="amount"
+                    type="DECIMAL(19, 4)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="currency"
+                    type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="payment_date"
+                    type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+            <column name="payment_expire_date"
+                    type="DATETIME"/>
+            <column name="on_uzs"
+                    type="DECIMAL">
+                <constraints nullable="false"/>
+            </column>
+            <column name="currency_value"
+                    type="DECIMAL">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="1787592922526-3"
+               author="LS-PRO">
+        <createTable tableName="permissions">
+            <column autoIncrement="true"
+                    name="id"
+                    type="BIGINT">
+                <constraints nullable="false"
+                             primaryKey="true"
+                             primaryKeyName="pk_permissions"/>
+            </column>
+            <column name="created_date"
+                    type="DATETIME"/>
+            <column name="modified_date"
+                    type="DATETIME"/>
+            <column name="deleted_date"
+                    type="DATETIME"/>
+            <column name="created_by"
+                    type="BIGINT"/>
+            <column name="modified_by"
+                    type="BIGINT"/>
+            <column defaultValueBoolean="false"
+                    name="is_deleted"
+                    type="BOOLEAN">
+                <constraints nullable="false"/>
+            </column>
+            <column name="name"
+                    type="VARCHAR(255)"/>
+            <column name="code"
+                    type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1787592922526-4"
+               author="LS-PRO">
+        <createTable tableName="refresh_token">
+            <column autoIncrement="true"
+                    name="id"
+                    type="BIGINT">
+                <constraints nullable="false"
+                             primaryKey="true"
+                             primaryKeyName="pk_refreshtoken"/>
+            </column>
+            <column name="user_id"
+                    type="BIGINT"/>
+            <column name="token"
+                    type="VARCHAR(255)"/>
+            <column name="revoked"
+                    type="BOOLEAN">
+                <constraints nullable="false"/>
+            </column>
+            <column name="family_id"
+                    type="UUID"/>
+            <column name="expiry_date"
+                    type="DATETIME"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1787592922526-5"
+               author="LS-PRO">
+        <createTable tableName="role_permissions">
+            <column name="permission_id"
+                    type="BIGINT">
+                <constraints nullable="false"
+                             primaryKey="true"
+                             primaryKeyName="pk_role_permissions"/>
+            </column>
+            <column name="role_id"
+                    type="BIGINT">
+                <constraints nullable="false"
+                             primaryKey="true"
+                             primaryKeyName="pk_role_permissions"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="1787592922526-6"
+               author="LS-PRO">
+        <createTable tableName="roles">
+            <column autoIncrement="true"
+                    name="id"
+                    type="BIGINT">
+                <constraints nullable="false"
+                             primaryKey="true"
+                             primaryKeyName="pk_roles"/>
+            </column>
+            <column name="created_date"
+                    type="DATETIME"/>
+            <column name="modified_date"
+                    type="DATETIME"/>
+            <column name="deleted_date"
+                    type="DATETIME"/>
+            <column name="created_by"
+                    type="BIGINT"/>
+            <column name="modified_by"
+                    type="BIGINT"/>
+            <column defaultValueBoolean="false"
+                    name="is_deleted"
+                    type="BOOLEAN">
+                <constraints nullable="false"/>
+            </column>
+            <column name="name"
+                    type="VARCHAR(255)"/>
+            <column name="code"
+                    type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1787592922526-7"
+               author="LS-PRO">
+        <createTable tableName="subscriptions">
+            <column autoIncrement="true"
+                    name="id"
+                    type="BIGINT">
+                <constraints nullable="false"
+                             primaryKey="true"
+                             primaryKeyName="pk_subscriptions"/>
+            </column>
+            <column name="created_date"
+                    type="DATETIME"/>
+            <column name="modified_date"
+                    type="DATETIME"/>
+            <column name="deleted_date"
+                    type="DATETIME"/>
+            <column name="created_by"
+                    type="BIGINT"/>
+            <column name="modified_by"
+                    type="BIGINT"/>
+            <column defaultValueBoolean="false"
+                    name="is_deleted"
+                    type="BOOLEAN">
+                <constraints nullable="false"/>
+            </column>
+            <column name="subscriber_id"
+                    type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+            <column name="name"
+                    type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="description"
+                    type="text"/>
+            <column name="price"
+                    type="DECIMAL(19, 4)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="category"
+                    type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="currency"
+                    type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="starting_date"
+                    type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+            <column name="next_payment_date"
+                    type="DATETIME">
+                <constraints nullable="false"/>
+            </column>
+            <column name="period"
+                    type="VARCHAR(255)"/>
+            <column name="status"
+                    type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="1787592922526-8"
+               author="LS-PRO">
+        <createTable tableName="user_roles">
+            <column name="role_id"
+                    type="BIGINT">
+                <constraints nullable="false"
+                             primaryKey="true"
+                             primaryKeyName="pk_user_roles"/>
+            </column>
+            <column name="user_id"
+                    type="BIGINT">
+                <constraints nullable="false"
+                             primaryKey="true"
+                             primaryKeyName="pk_user_roles"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="1787592922526-9"
+               author="LS-PRO">
+        <createTable tableName="users">
+            <column autoIncrement="true"
+                    name="id"
+                    type="BIGINT">
+                <constraints nullable="false"
+                             primaryKey="true"
+                             primaryKeyName="pk_users"/>
+            </column>
+            <column name="created_date"
+                    type="DATETIME"/>
+            <column name="modified_date"
+                    type="DATETIME"/>
+            <column name="deleted_date"
+                    type="DATETIME"/>
+            <column name="created_by"
+                    type="BIGINT"/>
+            <column name="modified_by"
+                    type="BIGINT"/>
+            <column defaultValueBoolean="false"
+                    name="is_deleted"
+                    type="BOOLEAN">
+                <constraints nullable="false"/>
+            </column>
+            <column name="first_name"
+                    type="VARCHAR(255)"/>
+            <column name="last_name"
+                    type="VARCHAR(255)"/>
+            <column name="email"
+                    type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="username"
+                    type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="password"
+                    type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="preferred_channel"
+                    type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet id="1787592922526-10"
+               author="LS-PRO">
+        <addUniqueConstraint columnNames="code"
+                             constraintName="uc_permissions_code"
+                             tableName="permissions"/>
+    </changeSet>
+    <changeSet id="1787592922526-11"
+               author="LS-PRO">
+        <addUniqueConstraint columnNames="code"
+                             constraintName="uc_roles_code"
+                             tableName="roles"/>
+    </changeSet>
+    <changeSet id="1787592922526-12"
+               author="LS-PRO">
+        <addUniqueConstraint columnNames="name"
+                             constraintName="uc_subscriptions_name"
+                             tableName="subscriptions"/>
+    </changeSet>
+    <changeSet id="1787592922526-13"
+               author="LS-PRO">
+        <addUniqueConstraint columnNames="email"
+                             constraintName="uc_users_email"
+                             tableName="users"/>
+    </changeSet>
+    <changeSet id="1787592922526-14"
+               author="LS-PRO">
+        <addUniqueConstraint columnNames="username"
+                             constraintName="uc_users_username"
+                             tableName="users"/>
+    </changeSet>
+    <changeSet id="1787592922526-15"
+               author="LS-PRO">
+        <addForeignKeyConstraint baseColumnNames="subscription_id"
+                                 baseTableName="payment_history"
+                                 constraintName="FK_PAYMENT_HISTORY_ON_SUBSCRIPTION"
+                                 referencedColumnNames="id"
+                                 referencedTableName="subscriptions"/>
+    </changeSet>
+    <changeSet id="1787592922526-16"
+               author="LS-PRO">
+        <addForeignKeyConstraint baseColumnNames="subscriber_id"
+                                 baseTableName="subscriptions"
+                                 constraintName="FK_SUBSCRIPTIONS_ON_SUBSCRIBER"
+                                 referencedColumnNames="id"
+                                 referencedTableName="users"/>
+    </changeSet>
+    <changeSet id="1787592922526-17"
+               author="LS-PRO">
+        <addForeignKeyConstraint baseColumnNames="permission_id"
+                                 baseTableName="role_permissions"
+                                 constraintName="fk_rolper_on_permission"
+                                 referencedColumnNames="id"
+                                 referencedTableName="permissions"/>
+    </changeSet>
+    <changeSet id="1787592922526-18"
+               author="LS-PRO">
+        <addForeignKeyConstraint baseColumnNames="role_id"
+                                 baseTableName="role_permissions"
+                                 constraintName="fk_rolper_on_role"
+                                 referencedColumnNames="id"
+                                 referencedTableName="roles"/>
+    </changeSet>
+    <changeSet id="1787592922526-19"
+               author="LS-PRO">
+        <addForeignKeyConstraint baseColumnNames="role_id"
+                                 baseTableName="user_roles"
+                                 constraintName="fk_userol_on_role"
+                                 referencedColumnNames="id"
+                                 referencedTableName="roles"/>
+    </changeSet>
+    <changeSet id="1787592922526-20"
+               author="LS-PRO">
+        <addForeignKeyConstraint baseColumnNames="user_id"
+                                 baseTableName="user_roles"
+                                 constraintName="fk_userol_on_user"
+                                 referencedColumnNames="id"
+                                 referencedTableName="users"/>
+    </changeSet>
+
+</databaseChangeLog>
